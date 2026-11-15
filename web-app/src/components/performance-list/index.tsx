@@ -3,6 +3,7 @@ import { FullPerformance, Performance } from 'shared/modules/performances'
 import { CustomTheme } from '@/themes'
 import moment from 'moment'
 import { useMemo } from 'react'
+import FavoritePerformerButton from '../favorite-performer-button'
 
 const Root = styled.div`
   & > * {
@@ -21,6 +22,7 @@ const Item = styled.div`
 const Date = styled.div``
 const Label = styled.div``
 const Name = styled.span`
+  width: 100%;
   font-weight: bold;
   margin-right: 0.25rem;
 `
@@ -42,15 +44,22 @@ export const PerformanceListItem = ({
 }: {
   performances: (Performance | FullPerformance)[]
 }) => {
-  const { startsat, endsat } = performances[0]
+  const { startsat, endsat, id, name } = performances[0]
 
   return (
     <Item>
       <Date>{getFriendlyDate(startsat)}</Date>
       <Label>
-        <Name>
-          {performances.map(getPerformanceLabel).filter(Boolean).join(', ')}
-        </Name>
+        {performances.map((perf, idx) => (
+          <Name>
+            {getPerformanceLabel(perf)}{' '}
+            <FavoritePerformerButton
+              performerId={perf.performerid}
+              name={perf.name}
+              size="small"
+            />
+          </Name>
+        ))}
         <Genres>
           {performances.flatMap((perf) => perf.genres).join(', ')}
         </Genres>

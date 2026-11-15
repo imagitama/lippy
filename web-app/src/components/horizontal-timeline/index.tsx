@@ -16,15 +16,22 @@ import HistoryIcon from '@mui/icons-material/History'
 import { EventForList } from 'shared/modules/events'
 import { FullPerformance, Performance } from 'shared/modules/performances'
 
-import { useEventsFavoriting } from '@/hooks/useEventFavoriting'
+import useEventFavoriting, {
+  useEventsFavoriting,
+} from '@/hooks/useEventFavoriting'
 import useEventFilters from '@/hooks/useEventFilters'
 
-import { Refresh as RefreshIcon } from '@/icons'
+import {
+  Favorited as FavoritedIcon,
+  NotFavorited as NotFavoritedIcon,
+  Refresh as RefreshIcon,
+} from '@/icons'
 import { mediaQueryForMobiles } from '@/media-queries'
 
 import Button from '@/components/button'
 
 import FilterButton from './components/filter-button'
+import { usePerformersFavoriting } from '@/hooks/usePerformerFavoriting'
 
 export interface TimeRange {
   start: Date
@@ -187,16 +194,33 @@ const GridLine = styled.div<{ leftPx: number }>`
   pointer-events: none;
 `
 
-const EmptyState = styled.div`
-  display: grid;
-  place-items: center;
-  height: 64px;
-`
-
 const EventRow = styled.div`
   position: relative;
   height: ${EVENT_HEIGHT_PX + ROW_PAD_PX}px;
 `
+
+const StyledFavButton = styled.div`
+  opacity: var(--fav-opacity, 0);
+  position: absolute;
+  top: 0;
+  right: 0;
+  padding: 0.25rem;
+`
+
+const FavButton = ({ eventId }: { eventId: string }) => {
+  const [isFaved, toggleFav] = useEventFavoriting(eventId)
+  return (
+    <StyledFavButton
+      onClick={(e) => {
+        toggleFav()
+        e.preventDefault()
+        e.stopPropagation()
+        return false
+      }}>
+      {isFaved ? <FavoritedIcon /> : <NotFavoritedIcon />}
+    </StyledFavButton>
+  )
+}
 
 const EventButton = styled(ButtonBase, {
   shouldForwardProp: getShouldForwardProp,
@@ -246,6 +270,10 @@ const EventButton = styled(ButtonBase, {
     outline: 2px solid ${(p) => getTheme(p).palette.primary.light};
     outline-offset: 2px;
   }
+
+  &:hover {
+    --fav-opacity: 1;
+  }
 `
 
 const EventLabel = styled.div`
@@ -284,15 +312,20 @@ const PerformanceBox = styled.div<PositionProps>`
   border-radius: 4px;
   padding: 0 0 0 5px;
   background-color: rgba(255, 255, 255, 0.1);
-  color: rgb(175, 175, 175);
-  span {
-    display: block;
-    margin-top: 5px;
-    font-size: 75%;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    text-align: left;
+  display: flex;
+`
+
+const PerformanceName = styled.span<{ isFaved: boolean }>`
+  margin-top: 5px;
+  font-size: 75%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: left;
+  color: ${(p) => (p.isFaved ? 'rgb(255, 72, 72)' : 'rgb(175, 175, 175)')};
+  margin-left: 2px;
+  &:first-child {
+    margin-left: 0;
   }
 `
 
@@ -569,7 +602,9 @@ const HorizontalTimeline = ({
   const getTimestampPx = (timestampMs: number) =>
     (timestampMs - viewStartMs) * pxPerMsRatio
 
+  // TODO: do not retrieve all?
   const favedEventIds = useEventsFavoriting()
+  const [favedPerformerIds, favedPerformerNames] = usePerformersFavoriting()
 
   const parsedEvents = useMemo(
     () => getParsedEvents(events),
@@ -873,28 +908,37 @@ const HorizontalTimeline = ({
                           )
                           if (!performanceBoxPx) return null
 
-                          const label = group
-                            .map(
-                              (p) =>
-                                p.fullperformername ||
-                                p.name ||
-                                p.performerid?.substring(0, 10)
-                            )
-                            .filter(Boolean)
-                            .join(', ')
-
                           return (
                             <PerformanceBox
                               leftPx={
                                 performanceBoxPx.leftPx - eventBoxPx.leftPx + 2
                               }
                               widthPx={performanceBoxPx.widthPx - 1}>
-                              <span>{label}</span>
+                              {group.map((perf, idx) => (
+                                <PerformanceName
+                                  isFaved={
+                                    (perf.performerid &&
+                                      favedPerformerIds.includes(
+                                        perf.performerid
+                                      )) ||
+                                    (perf.name &&
+                                      favedPerformerNames.includes(
+                                        perf.name
+                                      )) ||
+                                    false
+                                  }>
+                                  {perf.fullperformername ||
+                                    perf.name ||
+                                    perf.performerid?.substring(0, 10)}
+                                  {idx < group.length - 1 ? ', ' : ''}
+                                </PerformanceName>
+                              ))}
                             </PerformanceBox>
                           )
                         }
                       )}
                     </Performances>
+                    <FavButton eventId={event.id} />
                   </EventButton>
                 )
               })}{' '}

@@ -45,6 +45,7 @@ import {
   getIsUserClubStaff,
 } from '@/utils/clubs'
 import UsernameLink from '@/components/username-link'
+import FavoriteClubButton from '@/components/favorite-club-button'
 
 const useStyles = makeStyles({
   categories: {
@@ -81,6 +82,11 @@ const useStyles = makeStyles({
   },
   desc: {
     textAlign: 'center',
+  },
+  controls: {
+    margin: '0.5rem 0',
+    display: 'flex',
+    justifyContent: 'center',
   },
 })
 
@@ -274,8 +280,13 @@ const View = () => {
           </Heading>
         </div>
 
+        <div className={classes.controls}>
+          <FavoriteClubButton clubId={club.id} />
+        </div>
+
         {description && <Markdown source={description} />}
 
+        <Heading variant="h2">Socials</Heading>
         <SocialMediaList socials={club} />
 
         {discordServerId && (
@@ -296,7 +307,7 @@ const View = () => {
                 Owned by{' '}
                 <UsernameLink
                   id={club.owneruserid}
-                  username={club.ownerusername}
+                  username={club.ownerusername || undefined}
                 />
               </div>
             )}

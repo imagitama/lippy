@@ -12,7 +12,9 @@ const Base = styled.span`
 const Ended = styled(Base)`
   background-color: rgb(50, 50, 50);
 `
-const Live = styled(Base)``
+const Live = styled(Base)`
+  background-color: rgb(255, 0, 0);
+`
 const StartingSoon = styled(Base)`
   background-color: rgb(191, 194, 0);
 `

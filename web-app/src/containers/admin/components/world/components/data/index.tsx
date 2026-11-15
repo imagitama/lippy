@@ -242,7 +242,6 @@ const WorldData = () => {
                   {event.name}
                   <br />
                   <TagList tags={event.tags} />
-                  <br />
                   <TagList tags={event.genres} />
                 </TableCell>
                 <TableCell>

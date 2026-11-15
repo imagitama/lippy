@@ -1,17 +1,8 @@
 import styled from '@emotion/styled'
-import {
-  CollectionNames,
-  EventForList,
-  PublicEvent,
-  ViewNames,
-} from 'shared/modules/events'
-import FavoriteIcon from '@mui/icons-material/Favorite'
-import FavoriteBorderIcon from '@mui/icons-material/FavoriteBorder'
+import { CollectionNames, EventForList, ViewNames } from 'shared/modules/events'
 
 import { routes } from '@/routes'
-import useEventFavoriting from '@/hooks/useEventFavoriting'
 
-import Button from '@/components/button'
 import PerformanceList from '@/components/performance-list'
 import NoResultsMessage from '@/components/no-results-message'
 import Link from '@/components/link'
@@ -28,10 +19,10 @@ import VisitVrchatInstanceButton from '@/components/visit-vrchat-instance-button
 import useDataStoreItem from '@/hooks/useDataStoreItem'
 import { useState } from 'react'
 import useInterval from '@/hooks/useInterval'
-import { getPrefersBritishSpelling } from '@/utils'
 import EventDateRange from '../event-date-range'
 import FormControls from '../form-controls'
 import ReportButton from '../report-button'
+import FavoriteEventButton from '../favorite-event-button'
 
 const StyledClubDetails = styled.div`
   font-size: 125%;
@@ -55,25 +46,6 @@ const EventPoster = styled.div`
     max-width: 100%;
   }
 `
-
-const FavButtonWrapper = styled.div`
-  margin-left: auto;
-`
-
-const FavButton = ({ eventId }: { eventId: string }) => {
-  const [isFaved, toggleFav] = useEventFavoriting(eventId)
-  return (
-    <Button
-      icon={isFaved ? <FavoriteBorderIcon /> : <FavoriteIcon />}
-      onClick={toggleFav}
-      color="secondary"
-      title="Highlights the event in the timeline (all local)">
-      {isFaved
-        ? `Stop Favo${getPrefersBritishSpelling() ? 'u' : ''}riting`
-        : `Favo${getPrefersBritishSpelling() ? 'u' : ''}rite This Event`}
-    </Button>
-  )
-}
 
 const useEventPoll = (eventId: string): null | EventForList => {
   const [cacheKey, setCacheKey] = useState<undefined | number>(undefined)
@@ -127,7 +99,7 @@ const EventPanel = ({
             </Link>
           </Heading>
           <FormControls>
-            <FavButton eventId={event.id} />
+            <FavoriteEventButton eventId={event.id} />
             <ReportButton
               type={CollectionNames.Events}
               id={event.id}

@@ -44,6 +44,7 @@ import ReportButton from '@/components/report-button'
 import { getIsUserClubMod, getIsUserClubOwner } from '@/utils/clubs'
 import useUserRecord from '@/hooks/useUserRecord'
 import PageContent from '@/components/page-content'
+import FavoriteEventButton from '@/components/favorite-event-button'
 
 const useStyles = makeStyles({
   root: { position: 'relative' },
@@ -311,6 +312,7 @@ const View = () => {
                 ) : null}
               </div>
               <div className={classes.controlGroup}>
+                <FavoriteEventButton eventId={event.id} />{' '}
                 <ReportButton type={CollectionNames.Events} id={event.id} />
               </div>
               {isMod && (

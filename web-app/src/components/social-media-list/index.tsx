@@ -3,12 +3,14 @@ import { SocialFields } from 'shared/modules/common'
 import socialInfo from './infos'
 import Button from '../button'
 
-const Root = styled.div``
-const Item = styled.div`
-  width: 100%;
-  padding: 0.5rem;
+const Root = styled.div`
+  margin-top: 0.5rem;
   display: flex;
+  align-items: center;
   justify-content: center;
+`
+const Item = styled.span`
+  padding: 0 0.1rem;
 `
 
 const SocialMediaList = ({ socials }: { socials: SocialFields }) => {
