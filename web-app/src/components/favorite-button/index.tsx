@@ -29,6 +29,8 @@ const FavoriteButton = ({
   performerName?: string
   asButton?: boolean
 } & ButtonProps) => {
+  return null
+
   const isLoggedIn = useIsLoggedIn()
   const [isDeleting, isDeleteSuccess, lastErrorCodeDelete, deleteFav] =
     useDeleteFav()
