@@ -28,6 +28,7 @@ import { routes } from '@/routes'
 import {
   CollectionNames,
   EventAlphaOrBeta,
+  EventStatus,
   FullEventAlphaOrBeta,
   GetWorldDataRecord,
   ViewNames,
@@ -35,6 +36,8 @@ import {
 } from 'shared/modules/world'
 import { Fragment, useState } from 'react'
 import Tabs from '@/components/tabs'
+import EventStatusOutput from '@/components/event-status-output'
+import TagList from '@/components/tag-list'
 
 const ATLAS_IMAGE_PATTERN = `${process.env.REACT_APP_SUPABASE_STORAGE_URL}/storage/v1/object/public/atlasses/atlas_$0_$1.png`
 
@@ -126,9 +129,23 @@ const AlphaOrBetaTable = ({ isAlpha }: { isAlpha: boolean }) => {
 const AlphaTable = () => <AlphaOrBetaTable isAlpha />
 const BetaTable = () => <AlphaOrBetaTable isAlpha={false} />
 
+export const getEventStatus = (
+  eventStartsAt: string,
+  eventEndsAt: string
+): EventStatus => {
+  const now = Date.now()
+  const startsAt = new Date(eventStartsAt).getTime()
+  const endsAt = new Date(eventEndsAt).getTime()
+
+  if (now >= endsAt) return EventStatus.Ended
+  if (now >= startsAt) return EventStatus.Live
+  return EventStatus.StartingSoon
+}
+
 const WorldData = () => {
   const [isLoading, lastErrorCode, results, , hydrate] =
     useDataStoreItems<GetWorldDataRecord>(CollectionNames.WorldData)
+  const [expandedIds, setExpandedIds] = useState<string[]>([])
 
   const isAdmin = useIsModerator()
 
@@ -200,13 +217,14 @@ const WorldData = () => {
       <Heading variant="h2">Events</Heading>
       <Table size="small">
         <TableHead>
-          <TableCell>#</TableCell>
-          <TableCell>Name</TableCell>
-          <TableCell>Start</TableCell>
-          <TableCell>End</TableCell>
-          <TableCell>Group ID</TableCell>
+          <TableCell width="5%">#</TableCell>
+          <TableCell width="35%">Name</TableCell>
+          <TableCell width="10%">Date</TableCell>
+          <TableCell width="15%">Status</TableCell>
+          <TableCell width="15%">Group ID</TableCell>
           {/* <TableCell>Instance ID</TableCell> */}
-          <TableCell>Atlas</TableCell>
+          <TableCell width="10%">Atlas</TableCell>
+          <TableCell width="10%" />
         </TableHead>
         <TableBody>
           {events.map((event) => (
@@ -218,9 +236,25 @@ const WorldData = () => {
                     {event.id}
                   </ShortId>
                 </TableCell>
-                <TableCell>{event.name}</TableCell>
-                <TableCell>{event.startsat}</TableCell>
-                <TableCell>{event.endsat}</TableCell>
+                <TableCell>
+                  <small>{event.clubname}</small>
+                  <br />
+                  {event.name}
+                  <br />
+                  <TagList tags={event.tags} />
+                  <br />
+                  <TagList tags={event.genres} />
+                </TableCell>
+                <TableCell>
+                  <FormattedDate date={event.startsat} />
+                  <br />
+                  <FormattedDate date={event.endsat} />
+                </TableCell>
+                <TableCell>
+                  <EventStatusOutput
+                    status={getEventStatus(event.startsat, event.endsat)}
+                  />
+                </TableCell>
                 <TableCell>{event.vrchatgroupid}</TableCell>
                 <TableCell>
                   {event.atlas ? (
@@ -233,12 +267,28 @@ const WorldData = () => {
                     <NoValueLabel>(not in atlas)</NoValueLabel>
                   )}
                 </TableCell>
-              </TableRow>
-              <TableRow>
-                <TableCell colSpan={6}>
-                  <pre>{JSON.stringify(event, null, '  ')}</pre>
+                <TableCell>
+                  <Button
+                    size="small"
+                    color="secondary"
+                    onClick={() =>
+                      setExpandedIds((ids) =>
+                        ids.includes(event.id)
+                          ? ids.filter((id) => id !== event.id)
+                          : ids.concat([event.id])
+                      )
+                    }>
+                    Expand
+                  </Button>
                 </TableCell>
               </TableRow>
+              {expandedIds.includes(event.id) && (
+                <TableRow>
+                  <TableCell colSpan={6}>
+                    <pre>{JSON.stringify(event, null, '  ')}</pre>
+                  </TableCell>
+                </TableRow>
+              )}
             </Fragment>
           ))}
         </TableBody>

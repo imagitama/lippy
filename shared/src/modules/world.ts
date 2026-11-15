@@ -41,6 +41,8 @@ export interface WorldDataEvent {
   } | null
   vrchatinstance: VrchatInstanceForWorld | null
   accentcolor: [number, number, number] | null
+  genres: string[]
+  tags: string[]
 }
 
 export interface EventToSend extends Event {
@@ -69,6 +71,13 @@ export interface EventAlphaOrBetaForWorld extends EventAlphaOrBeta {
 // for display on website
 export interface FullEventAlphaOrBeta extends EventAlphaOrBetaForWorld {
   event: Event
+}
+
+// copied with u#
+export enum EventStatus {
+  Ended,
+  Live,
+  StartingSoon,
 }
 
 export enum ViewNames {
