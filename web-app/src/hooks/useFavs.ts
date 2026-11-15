@@ -1,13 +1,12 @@
-import { useEffect, useState } from 'react'
+import { useDispatch, useSelector } from 'react-redux'
 import { CollectionNames, Fav, FavFields } from 'shared/modules/favs'
 
-import useDatabaseQuery, { Operators } from './useDatabaseQuery'
-import useUserId from './useUserId'
 import useDataStoreDelete from './useDataStoreDelete'
 import useDataStoreCreate from './useDataStoreCreate'
 import { DataStoreErrorCode } from '@/data-store'
-import useEventFavoriting from './useEventFavoriting'
 import useStorage from './useStorage'
+import { RootState } from '@/slices'
+import { AppState, updateRemoteFavs } from '@/slices/app'
 
 export const useCreateFav = (): [
   boolean,
@@ -21,10 +20,21 @@ export const useCreateFav = (): [
       queryName: 'create-fav',
     })
 
+  const existingState = useSelector<RootState, AppState['remoteFavs']>(
+    (rootState) => rootState.app.remoteFavs
+  )
+  const dispatch = useDispatch()
+  const updateState = (newState: AppState['remoteFavs']) =>
+    dispatch(updateRemoteFavs(newState))
+
   const createFavAndUpdateCache = async (fields: FavFields) => {
     const newFav = await createFav(fields)
     if (!newFav) throw new Error('No fav')
-    onFavCreated(newFav)
+
+    updateState({
+      ...existingState,
+      favs: existingState.favs?.concat([newFav]) || null,
+    })
   }
 
   return [isLoading, isSuccess, lastErrorCode, createFavAndUpdateCache, clear]
@@ -42,31 +52,23 @@ export const useDeleteFav = (): [
       queryName: 'delete-fav',
     })
 
+  const existingState = useSelector<RootState, AppState['remoteFavs']>(
+    (rootState) => rootState.app.remoteFavs
+  )
+  const dispatch = useDispatch()
+  const updateState = (newState: AppState['remoteFavs']) =>
+    dispatch(updateRemoteFavs(newState))
+
   const deleteFavAndUpdateCache = async (favId: string) => {
     await deleteFav(favId)
-    onFavDeleted(favId)
+
+    updateState({
+      ...existingState,
+      favs: existingState.favs?.filter((fav) => fav.id !== favId) || null,
+    })
   }
 
   return [isLoading, isSuccess, lastErrorCode, deleteFavAndUpdateCache, clear]
-}
-
-let cachedFavs: null | Fav[] = null
-let subs: (() => void)[] = []
-
-export const onFavCreated = (fav: Fav) => {
-  cachedFavs?.push(fav)
-  for (var sub of subs) {
-    sub()
-  }
-}
-export const onFavDeleted = (favId: string) => {
-  if (cachedFavs) {
-    cachedFavs = cachedFavs.filter((fav) => fav.id !== favId)
-  }
-  // console.debug('useFavs - notify subs', favId, subs.length)
-  for (var sub of subs) {
-    sub()
-  }
 }
 
 const KEY = 'favs'
@@ -160,46 +162,21 @@ const useFavs = (
   LocalFavs,
   Fav[] | null
 ] => {
-  const myUserId = useUserId()
   const [isLocallyFaved, toggleLocalFav, localFavs] = useLocalFavs(
     clubId,
     eventId,
     performerId,
     performerName
   )
-  const [storedFavs, setStoredFavs] = useState<null | Fav[]>(cachedFavs)
-  const [isLoading, lastErrorCode, remoteFavs] = useDatabaseQuery<Fav>(
-    CollectionNames.Favs,
-    myUserId && !cachedFavs
-      ? [['createdby', Operators.EQUALS, myUserId]]
-      : false
+  const {
+    isLoading,
+    lastErrorCode,
+    favs: storedFavs,
+  } = useSelector<RootState, AppState['remoteFavs']>(
+    (rootState) => rootState.app.remoteFavs
   )
 
-  useEffect(() => {
-    const cb = () => {
-      // console.debug(`useFavs - cache updated`, cachedFavs)
-      setStoredFavs(cachedFavs)
-    }
-
-    subs.push(cb)
-
-    return () => {
-      subs = subs.filter((item) => item !== cb)
-    }
-  }, [])
-
-  useEffect(() => {
-    if (remoteFavs) {
-      // console.debug(
-      //   `useFavs - new favs loaded, hydrating cache...`,
-      //   remoteFavs.map((fav) => fav.eventid)
-      // )
-      cachedFavs = remoteFavs
-      setStoredFavs(cachedFavs)
-    }
-  }, [remoteFavs?.map((fav) => fav.id).join(',') || ''])
-
-  const remoteFav =
+  const remoteFav: Fav | null =
     storedFavs?.find(
       (fav) =>
         (eventId !== undefined && fav.eventid === eventId) ||

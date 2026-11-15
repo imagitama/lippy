@@ -196,6 +196,21 @@ export const deleteRecord = async (
   if (error) throw error
 }
 
+export const readRecordsByUser = async <TRecord>(
+  supabase: SupabaseClient,
+  tableName: string,
+  userId: string
+): Promise<TRecord[]> => {
+  const { error, data } = await supabase
+    .from(tableName)
+    .select('*')
+    .eq('createdby', userId)
+
+  if (error) throw error
+
+  return data
+}
+
 export const deleteRecordsByUser = async (
   supabase: SupabaseClient,
   tableName: string,

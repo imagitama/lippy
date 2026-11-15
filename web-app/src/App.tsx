@@ -45,6 +45,7 @@ import BodyText from './components/body-text'
 import FormControls from './components/form-controls'
 import Button from './components/button'
 import Link from './components/link'
+import useFavsLoading from './hooks/useFavsLoading'
 
 const cache = new Map<string, React.ComponentType<any>>()
 
@@ -381,6 +382,7 @@ export default () => {
     titleTemplate: (title) =>
       `${title || DEFAULT_PAGE_DESC} | ${BUSINESS_NAME} | ${BUSINESS_DESC}`,
   })
+  useFavsLoading()
   return (
     <ErrorBoundary>
       <CssBaseline />

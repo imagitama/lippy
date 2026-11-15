@@ -12,7 +12,7 @@ import ErrorMessage from '../error-message'
 import useFavs, { useCreateFav, useDeleteFav } from '@/hooks/useFavs'
 
 const Root = styled.div`
-  padding: 0.5rem;
+  padding: 0.25rem;
 `
 
 const FavoriteButton = ({
@@ -29,8 +29,6 @@ const FavoriteButton = ({
   performerName?: string
   asButton?: boolean
 } & ButtonProps) => {
-  return null
-
   const isLoggedIn = useIsLoggedIn()
   const [isDeleting, isDeleteSuccess, lastErrorCodeDelete, deleteFav] =
     useDeleteFav()
