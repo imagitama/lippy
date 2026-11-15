@@ -54,9 +54,10 @@ export const PerformanceListItem = ({
           <Name>
             {getPerformanceLabel(perf)}{' '}
             <FavoritePerformerButton
-              performerId={perf.performerid}
-              name={perf.name}
+              performerId={perf.performerid || undefined}
+              performerName={perf.name || undefined}
               size="small"
+              children={null}
             />
           </Name>
         ))}

@@ -285,7 +285,7 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       </Suspense>
     )
 
-    const isIconOnly = children === undefined
+    const isIconOnly = children === undefined || children === null
 
     const contents = (
       <MaterialButton

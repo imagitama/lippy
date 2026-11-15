@@ -18,7 +18,7 @@ const useDataStoreDelete = (
   boolean,
   boolean,
   null | DataStoreErrorCode,
-  () => Promise<void>,
+  (overrideId?: string) => Promise<void>,
   () => void
 ] => {
   if (!collectionName) {
@@ -38,16 +38,18 @@ const useDataStoreDelete = (
     setIsDeleting(false)
   }
 
-  const performDelete = async () => {
+  const performDelete = async (overrideId?: string) => {
     try {
-      if (!id) {
+      if (!id && !overrideId) {
         return
       }
+
+      const idToUse = id || overrideId
 
       console.debug(
         `useDataStoreDelete :: ${
           options?.queryName || '(unknown)'
-        } :: ${collectionName} :: ${id} :: delete`
+        } :: ${collectionName} :: ${idToUse} :: delete`
       )
 
       setIsSuccess(false)
@@ -57,7 +59,7 @@ const useDataStoreDelete = (
       const { error } = await supabase
         .from(collectionName)
         .delete()
-        .eq('id', id)
+        .eq('id', idToUse)
 
       if (error) {
         console.error(error)
@@ -67,7 +69,7 @@ const useDataStoreDelete = (
       console.debug(
         `useDataStoreDelete :: ${
           options?.queryName || '(unknown)'
-        } :: ${collectionName} :: ${id} :: delete success`
+        } :: ${collectionName} :: ${idToUse} :: delete success`
       )
 
       setIsDeleting(false)

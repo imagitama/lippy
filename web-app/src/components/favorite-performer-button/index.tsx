@@ -1,27 +1,20 @@
-import FavoriteIcon from '@mui/icons-material/Favorite'
-import FavoriteBorderIcon from '@mui/icons-material/FavoriteBorder'
-
-import Button, { ButtonProps } from '../button'
-// import { getPrefersBritishSpelling } from '@/utils'
-import usePerformerFavoriting from '@/hooks/usePerformerFavoriting'
+import { ButtonProps } from '../button'
+import FavoriteButton from '../favorite-button'
 
 const FavoritePerformerButton = ({
   performerId,
-  name,
+  performerName,
   ...buttonProps
-}: { performerId: string | null; name: string | null } & ButtonProps) => {
-  const [isFaved, toggleFav] = usePerformerFavoriting(performerId, name)
+}: {
+  performerId?: string
+  performerName?: string
+} & ButtonProps) => {
   return (
-    <Button
-      icon={isFaved ? <FavoriteIcon /> : <FavoriteBorderIcon />}
-      onClick={toggleFav}
-      color="secondary"
-      title="Highlights the performer in the timeline (all local)"
-      {...buttonProps}>
-      {/* {isFaved
-        ? `Stop Favo${getPrefersBritishSpelling() ? 'u' : ''}riting`
-        : `Favo${getPrefersBritishSpelling() ? 'u' : ''}rite This Event`} */}
-    </Button>
+    <FavoriteButton
+      performerId={performerId}
+      performerName={performerName}
+      {...buttonProps}
+    />
   )
 }
 

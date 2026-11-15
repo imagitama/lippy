@@ -1,7 +1,6 @@
 import CheckIcon from '@mui/icons-material/Check'
 import styled from '@emotion/styled'
 
-import BodyText from '@/components/body-text'
 import Button from '@/components/button'
 import Column from '@/components/column'
 import Columns from '@/components/columns'
@@ -27,7 +26,6 @@ import useSupabaseFunction from '@/hooks/useSupabaseFunction'
 import { routes } from '@/routes'
 import {
   CollectionNames,
-  EventAlphaOrBeta,
   EventStatus,
   FullEventAlphaOrBeta,
   GetWorldDataRecord,

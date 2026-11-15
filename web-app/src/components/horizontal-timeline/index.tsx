@@ -8,7 +8,7 @@ import React, {
   useState,
 } from 'react'
 import styled from '@emotion/styled'
-import ButtonBase from '@mui/material/ButtonBase'
+import ButtonBase, { ButtonBaseProps } from '@mui/material/ButtonBase'
 import Typography from '@mui/material/Typography'
 import { alpha, Theme } from '@mui/material/styles'
 import HistoryIcon from '@mui/icons-material/History'
@@ -16,22 +16,20 @@ import HistoryIcon from '@mui/icons-material/History'
 import { EventForList } from 'shared/modules/events'
 import { FullPerformance, Performance } from 'shared/modules/performances'
 
-import useEventFavoriting, {
-  useEventsFavoriting,
-} from '@/hooks/useEventFavoriting'
 import useEventFilters from '@/hooks/useEventFilters'
+import usePerformersFavoriting from '@/hooks/usePerformerFavoriting'
 
-import {
-  Favorited as FavoritedIcon,
-  NotFavorited as NotFavoritedIcon,
-  Refresh as RefreshIcon,
-} from '@/icons'
+import { Refresh as RefreshIcon } from '@/icons'
 import { mediaQueryForMobiles } from '@/media-queries'
 
 import Button from '@/components/button'
 
 import FilterButton from './components/filter-button'
-import { usePerformersFavoriting } from '@/hooks/usePerformerFavoriting'
+import FavoriteButton from '../favorite-button'
+import useFavs from '@/hooks/useFavs'
+import useEventFavoriting, {
+  useEventsFavoriting,
+} from '@/hooks/useEventFavoriting'
 
 export interface TimeRange {
   start: Date
@@ -204,34 +202,19 @@ const StyledFavButton = styled.div`
   position: absolute;
   top: 0;
   right: 0;
-  padding: 0.25rem;
 `
 
-const FavButton = ({ eventId }: { eventId: string }) => {
-  const [isFaved, toggleFav] = useEventFavoriting(eventId)
-  return (
-    <StyledFavButton
-      onClick={(e) => {
-        toggleFav()
-        e.preventDefault()
-        e.stopPropagation()
-        return false
-      }}>
-      {isFaved ? <FavoritedIcon /> : <NotFavoritedIcon />}
-    </StyledFavButton>
-  )
+type StyledEventButtonProps = PositionProps & {
+  children: any
+  isFaved: boolean
+  isFilteredIn: boolean
+  isClippedLeft: boolean
+  isClippedRight: boolean
 }
 
-const EventButton = styled(ButtonBase, {
+const StyledEventButton = styled(ButtonBase, {
   shouldForwardProp: getShouldForwardProp,
-})<
-  PositionProps & {
-    isFaved: boolean
-    isFilteredIn: boolean
-    isClippedLeft: boolean
-    isClippedRight: boolean
-  }
->`
+})<StyledEventButtonProps>`
   position: absolute;
   top: ${ROW_PAD_PX}px;
   left: ${(p) => p.leftPx}px;
@@ -275,6 +258,28 @@ const EventButton = styled(ButtonBase, {
     --fav-opacity: 1;
   }
 `
+
+type EventButtonProps = {
+  eventId: string
+} & PositionProps &
+  StyledEventButtonProps &
+  Omit<ButtonBaseProps, 'children' | 'ref'>
+
+const EventButton = ({
+  eventId,
+  ...styledProps
+}: { eventId: string } & EventButtonProps) => {
+  const [
+    isLoading,
+    lastErrorCode,
+    isFaved,
+    isLocallyFaved,
+    toggleLocalFav,
+    remoteFav,
+  ] = useEventFavoriting(eventId)
+
+  return <StyledEventButton {...styledProps} isFaved={isFaved} />
+}
 
 const EventLabel = styled.div`
   width: 100%;
@@ -548,6 +553,22 @@ const HorizontalTimeline = ({
   isLoading,
   hydrate,
 }: HorizontalTimelineProps) => {
+  const [, , , , , , localFavs, remoteFavs] = useFavs()
+
+  const favedEventIds: string[] = localFavs.eventIds.concat(
+    (remoteFavs || []).filter((fav) => fav.eventid).map((fav) => fav.eventid!)
+  )
+  const favedPerformerIds: string[] = localFavs.performerIds.concat(
+    (remoteFavs || [])
+      .filter((fav) => fav.performerid)
+      .map((fav) => fav.performerid!)
+  )
+  const favedPerformerNames: string[] = localFavs.performerNames.concat(
+    (remoteFavs || [])
+      .filter((fav) => fav.performername)
+      .map((fav) => fav.performername!)
+  )
+
   const containerRef = useRef<HTMLDivElement>(null)
 
   const [containerWidthPx, setContainerWidthPx] = useState(0)
@@ -602,9 +623,7 @@ const HorizontalTimeline = ({
   const getTimestampPx = (timestampMs: number) =>
     (timestampMs - viewStartMs) * pxPerMsRatio
 
-  // TODO: do not retrieve all?
-  const favedEventIds = useEventsFavoriting()
-  const [favedPerformerIds, favedPerformerNames] = usePerformersFavoriting()
+  // const [favedPerformerIds, favedPerformerNames] = usePerformersFavoriting()
 
   const parsedEvents = useMemo(
     () => getParsedEvents(events),
@@ -871,6 +890,7 @@ const HorizontalTimeline = ({
 
                 return (
                   <EventButton
+                    eventId={event.id}
                     disableRipple
                     onClick={() => onEventClick?.(event)}
                     leftPx={eventBoxPx.leftPx}
@@ -938,7 +958,9 @@ const HorizontalTimeline = ({
                         }
                       )}
                     </Performances>
-                    <FavButton eventId={event.id} />
+                    <StyledFavButton>
+                      <FavoriteButton eventId={event.id} asButton={false} />
+                    </StyledFavButton>
                   </EventButton>
                 )
               })}{' '}

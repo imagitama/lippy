@@ -1,7 +1,9 @@
 import Heading from '@/components/heading'
+import Tabs from '@/components/tabs'
+
 import WorldData from './components/data'
 import WorldTracking from './components/tracking'
-import Tabs from '@/components/tabs'
+import Favs from './components/favs'
 
 const World = () => {
   return (
@@ -19,6 +21,11 @@ const World = () => {
             name: 'tracking',
             label: 'Tracking',
             contents: WorldTracking,
+          },
+          {
+            name: 'favs',
+            label: 'Favs',
+            contents: Favs,
           },
         ]}
       />

@@ -74,6 +74,7 @@ export const Add = React.lazy(() => import('@mui/icons-material/Add').then(resul
 export const Remove = React.lazy(() => import('@mui/icons-material/Remove').then(result => result.default))
 export const Article = React.lazy(() => import('@mui/icons-material/Newspaper').then(result => result.default))
 export const SubEditor = React.lazy(() => import('@mui/icons-material/Rule').then(result => result.default))
+export const Busy = React.lazy(() => import('@mui/icons-material/HourglassBottom').then(result => result.default))
 
 export const Favorited = React.lazy(() => import('@mui/icons-material/Favorite').then(result => result.default))
 export const NotFavorited = React.lazy(() => import('@mui/icons-material/FavoriteBorder').then(result => result.default))
