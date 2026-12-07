@@ -141,6 +141,7 @@ Adult posters can only be uploaded if the event is flagged as adult.`,
       extraFormData,
     }) => (
       <PerformancesEditor
+        name="performances"
         prefill={extraFormData.performances}
         event={databaseResult}
         addOnSaveCallback={addOnSaveCallback}

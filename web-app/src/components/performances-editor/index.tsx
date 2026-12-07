@@ -381,12 +381,14 @@ const PerformancesEditor = ({
   addOnSaveCallback,
   eventStartsAt,
   eventEndsAt,
+  name,
 }: {
   prefill: PerformanceFields[] | null
   event: Event | false | null
   addOnSaveCallback: (callback: (event: Event) => void) => void
   eventStartsAt: string
   eventEndsAt: string
+  name?: string
 }) => {
   const [value, setValue, getValue] = useStateGetter<
     (Performance | PerformanceFields)[]
@@ -845,6 +847,12 @@ const PerformancesEditor = ({
           </Button>
         </FormControls>
       </Controls>
+      <input
+        name={name}
+        type="hidden"
+        value={JSON.stringify(value)}
+        onChange={(e) => setValue(JSON.parse(e.target.value))}
+      />
     </>
   )
 }

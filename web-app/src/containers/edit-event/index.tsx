@@ -3,28 +3,12 @@ import { useParams } from 'react-router'
 import { Helmet } from '@unhead/react/helmet'
 
 import * as routes from '@/routes'
-import {
-  CollectionNames,
-  Event,
-  EventFields,
-  EventForList,
-} from 'shared/modules/events'
+import { CollectionNames, Event, EventFields } from 'shared/modules/events'
 import {
   Club,
   CollectionNames as ClubsCollectionNames,
 } from 'shared/modules/clubs'
-import {
-  FullPerformer,
-  Performer,
-  CollectionNames as PerformersCollectionNames,
-} from 'shared/modules/performers'
-import {
-  FullPerformance,
-  Performance,
-  PerformanceFields,
-  CollectionNames as PerformancesCollectionNames,
-  ViewNames as PerformancesViewNames,
-} from 'shared/modules/performances'
+import { PerformanceFields } from 'shared/modules/performances'
 import editableFields from '@/editable-fields/events'
 import { addDays } from '@/utils/dates'
 import useIsLoggedIn from '@/hooks/useIsLoggedIn'
@@ -33,16 +17,12 @@ import useQueryParam from '@/hooks/useQueryParam'
 import GenericEditor from '@/components/generic-editor'
 import Heading from '@/components/heading'
 import NotLoggedInMessage from '@/components/not-logged-in-message'
-import HorizontalTimeline from '@/components/horizontal-timeline'
-import WarningMessage from '@/components/warning-message'
 import InfoMessage from '@/components/info-message'
-import useDataStoreItems from '@/hooks/useDataStoreItems'
 import ImportVrchatEventForm from '@/components/import-vrchat-event-form'
 import useDownloadExternalImage from '@/hooks/useDownloadExternalImage'
 import LoadingIndicator from '@/components/loading-indicator'
 import ErrorMessage from '@/components/error-message'
 import ImportFromTimelineForm from '@/components/import-timeline-event-form'
-import FormControls from '@/components/form-controls'
 import Button from '@/components/button'
 import useDataStoreItem from '@/hooks/useDataStoreItem'
 
@@ -80,9 +60,9 @@ export default () => {
     null | PerformanceFields[]
   >(null)
 
-  // if (!isLoggedIn) {
-  //   return <NotLoggedInMessage />
-  // }
+  if (!isLoggedIn) {
+    return <NotLoggedInMessage />
+  }
 
   if (isDownloading) return <LoadingIndicator message="Downloading poster..." />
 
@@ -120,12 +100,12 @@ export default () => {
     : editableFields
 
   if (isLoadingClub) return <LoadingIndicator message="Loading club..." />
-  // if (lastErrorCodeClub !== null)
-  //   return (
-  //     <ErrorMessage errorCode={lastErrorCodeClub}>
-  //       Failed to load club
-  //     </ErrorMessage>
-  //   )
+  if (lastErrorCodeClub !== null)
+    return (
+      <ErrorMessage errorCode={lastErrorCodeClub}>
+        Failed to load club
+      </ErrorMessage>
+    )
 
   return (
     <>
