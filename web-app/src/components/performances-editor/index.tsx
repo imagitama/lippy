@@ -851,7 +851,7 @@ const PerformancesEditor = ({
         name={name}
         type="hidden"
         value={JSON.stringify(value)}
-        onChange={(e) => setValue(JSON.parse(e.target.value))}
+        onChange={(e) => onChange(JSON.parse(e.target.value))}
       />
     </>
   )
