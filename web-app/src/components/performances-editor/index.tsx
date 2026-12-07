@@ -849,9 +849,11 @@ const PerformancesEditor = ({
       </Controls>
       <input
         name={name}
-        type="hidden"
+        type="text"
         value={JSON.stringify(value)}
         onChange={(e) => onChange(JSON.parse(e.target.value))}
+        // cannot use "hidden" as doesn't trigger onChange
+        style={{ display: 'none' }}
       />
     </>
   )
