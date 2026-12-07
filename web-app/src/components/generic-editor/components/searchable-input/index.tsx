@@ -80,6 +80,7 @@ export default ({
       )}
       {(isFormVisible || !value) && (
         <SearchForIdForm
+          name={editableField.name as string}
           collectionName={editableField.collectionName}
           fieldAsLabel={editableField.fieldAsLabel}
           onClickWithIdAndDetails={(id: string, item: any) => {
@@ -93,6 +94,7 @@ export default ({
         <>
           <br />
           <TextInput
+            name={editableField.name as string}
             label="Manual Entry"
             fullWidth
             value={manualEntryTextVal}

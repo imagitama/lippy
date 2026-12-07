@@ -183,12 +183,14 @@ export default ({
   fieldAsLabel,
   onClickWithIdAndDetails,
   renderer = undefined,
+  name,
 }: {
   label?: string
   collectionName: string
   fieldAsLabel?: string
   onClickWithIdAndDetails: (id: string, details: any) => void
   renderer?: (props: { result: any; onClick: () => void }) => React.ReactElement
+  name?: string
 }) => {
   const [searchTerm, setSearchTerm] = useState<string | null>(null)
   const classes = useStyles()
@@ -209,6 +211,7 @@ export default ({
 
       <div className={classes.row}>
         <TextInput
+          name={name}
           label={label}
           onChange={(e) => setSearchTerm(e.target.value)}
           value={searchTerm || ''}

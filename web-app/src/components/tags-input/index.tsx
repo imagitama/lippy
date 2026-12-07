@@ -65,7 +65,13 @@ const RecommendedTags = ({ onClick }: { onClick: (tag: string) => void }) => {
   )
 }
 
-const TagInput = ({ onNewTag }: { onNewTag: (tag: string) => void }) => {
+const TagInput = ({
+  onNewTag,
+  name,
+}: {
+  onNewTag: (tag: string) => void
+  name?: string
+}) => {
   const [textVal, setTextVal] = useState('')
   const onAdd = () => {
     setTextVal('')
@@ -73,6 +79,7 @@ const TagInput = ({ onNewTag }: { onNewTag: (tag: string) => void }) => {
   }
   return (
     <TextInput
+      name={name}
       value={textVal}
       onChange={(e) => setTextVal(e.target.value)}
       onKeyDown={(e) => {
@@ -80,7 +87,11 @@ const TagInput = ({ onNewTag }: { onNewTag: (tag: string) => void }) => {
           onAdd()
         }
       }}
-      button={<Button onClick={onAdd}>Add Custom Tag</Button>}
+      button={
+        <Button name={name ? `${name}_btn` : undefined} onClick={onAdd}>
+          Add Custom Tag
+        </Button>
+      }
     />
   )
 }
@@ -108,12 +119,14 @@ const TagsInput = ({
   autoComplete = true,
   showSuggestButton = true,
   suggestedTags,
+  name,
 }: {
   currentTags?: string[]
   onChange?: (newTags: string[]) => void
   onDone?: (newTags: string[]) => void
   fullWidth?: boolean
   isDisabled?: boolean
+  name?: string
 } & TagsInputSettings) => {
   const [newTags, setNewTags] = useState(currentTags || [])
   const classes = useStyles()
@@ -158,7 +171,7 @@ const TagsInput = ({
         <NoResultsMessage>No tags yet</NoResultsMessage>
       )}
       <div>
-        <TagInput onNewTag={addTag} />
+        <TagInput name={name} onNewTag={addTag} />
       </div>
       {showRecommendedTags && <RecommendedTags onClick={addTag} />}
       {suggestedTags && (

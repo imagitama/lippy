@@ -6,7 +6,11 @@ import { useEffect, useState } from 'react'
 // requires an int so "0", "1", "-123"
 const INT_REGEX = /^-?\d+$/
 
-const IntInput = ({ value, onChange }: GenericInputProps<any, any>) => {
+const IntInput = ({
+  value,
+  onChange,
+  editableField,
+}: GenericInputProps<any, any>) => {
   const [textVal, setTextVal] = useState(
     value !== undefined ? value.toString() : ''
   )
@@ -23,6 +27,7 @@ const IntInput = ({ value, onChange }: GenericInputProps<any, any>) => {
   return (
     <>
       <TextInput
+        name={editableField.name as string}
         type="text"
         value={textVal}
         onChange={(e) => setTextVal(e.target.value)}

@@ -24,6 +24,7 @@ export default ({
         const isChecked = value === optionValue
         return (
           <CheckboxInput
+            name={editableField.name as string}
             key={optionValue}
             label={
               <>

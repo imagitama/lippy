@@ -36,11 +36,13 @@ export default ({
   onChange,
   isDisabled = false,
   allowImages = true,
+  name,
 }: {
   content: string
   onChange: (newText: string) => void
   isDisabled?: boolean
   allowImages?: boolean
+  name?: string
 }) => {
   const classes = useStyles()
   const [isImageEditorOpen, setIsImageEditorOpen] = useState(false)
@@ -108,6 +110,7 @@ This is a caption
           contents: (
             <>
               <TextField
+                name={name}
                 value={content}
                 onChange={(e) => onChange(e.target.value)}
                 multiline

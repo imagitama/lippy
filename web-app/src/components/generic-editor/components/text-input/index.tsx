@@ -13,6 +13,7 @@ export default ({
   onChange: (newStr: string | null) => void
 }) => (
   <TextInput
+    name={editableField.name as string}
     onChange={(e) =>
       onChange(
         editableField.emptyAsNull && e.target.value === ''

@@ -50,6 +50,7 @@ export interface ButtonProps {
    * @deprecated use iconSide
    */
   switchIconSide?: boolean
+  name?: string
 }
 
 const spin = keyframes`
@@ -290,6 +291,7 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
     const contents = (
       <MaterialButton
         ref={ref}
+        name={props.name}
         LinkComponent={Anchor}
         variant="contained"
         // @ts-ignore

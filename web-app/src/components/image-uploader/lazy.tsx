@@ -346,6 +346,7 @@ export interface ImageUploaderProps extends ImageUploaderConfig {
   resetOnDone?: boolean
   clickToOpen?: boolean
   children?: any // (props: { triggerOpen: () => void }) => React.ReactElement
+  name?: string
 }
 
 const ImageUploader = ({
@@ -364,6 +365,7 @@ const ImageUploader = ({
   resetOnDone = false,
   children,
   clickToOpen = true,
+  name,
 }: ImageUploaderProps) => {
   if (!onDone) {
     throw new Error('Need a onDone')
@@ -540,7 +542,7 @@ const ImageUploader = ({
         className={`${children ? '' : classes.dropzone} ${
           isDragActive ? `${classes.dropzone} ${classes.draggingFile}` : ''
         }`}>
-        <input {...getInputProps()} />
+        <input name={name} {...getInputProps()} />
         <div className={classes.message}>
           {isDragActive ? (
             <>Drop your image here!</>

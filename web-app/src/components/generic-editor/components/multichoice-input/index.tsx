@@ -29,6 +29,7 @@ export default ({
               label={label}
               control={
                 <Checkbox
+                  name={editableField.name as string}
                   onChange={() => {
                     const newIsChecked = !isChecked
                     if (newIsChecked) {

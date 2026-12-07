@@ -13,6 +13,7 @@ export default ({
   onChange: (newVal: string) => void
 }) => (
   <MarkdownEditor
+    name={editableField.name as string}
     content={value}
     onChange={(newText) => onChange(newText)}
     allowImages={editableField.allowImages}

@@ -24,6 +24,7 @@ const DropdownInput = ({
 
   return (
     <Select
+      name={editableField.name as string}
       value={value}
       onChange={(e: any) => onChange(e.target.value)}
       {...selectProps}>

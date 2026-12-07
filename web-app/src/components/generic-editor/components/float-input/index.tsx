@@ -6,7 +6,11 @@ import { useEffect, useState } from 'react'
 // requires a digit so "1", "1.0", "-0.5" but "", ".5" is bad
 const FLOAT_REGEX = /^-?\d+(\.\d+)?$/
 
-const FloatInput = ({ value, onChange }: GenericInputProps<any, any>) => {
+const FloatInput = ({
+  value,
+  onChange,
+  editableField,
+}: GenericInputProps<any, any>) => {
   const [textVal, setTextVal] = useState(
     value !== undefined ? value.toString() : ''
   )
@@ -23,6 +27,7 @@ const FloatInput = ({ value, onChange }: GenericInputProps<any, any>) => {
   return (
     <>
       <TextInput
+        name={editableField.name as string}
         type="text"
         value={textVal}
         onChange={(e) => setTextVal(e.target.value)}

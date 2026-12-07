@@ -28,6 +28,7 @@ const DateRangeInput = ({
       )}
       <br />
       <DateTimeRangeInput
+        name={editableField.name as string}
         startsAtValue={startsAtValue}
         endsAtValue={endsAtValue}
         onChange={(newStartsAtValue, newEndsAtValue) => {

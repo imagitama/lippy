@@ -11,6 +11,7 @@ export default ({
 }: GenericInputProps<any, any> & CheckboxEditableField<any>) => (
   <>
     <CheckboxInput
+      name={editableField.name as string}
       onChange={() => onChange(!value)}
       value={value}
       label={

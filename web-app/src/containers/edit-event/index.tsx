@@ -80,9 +80,9 @@ export default () => {
     null | PerformanceFields[]
   >(null)
 
-  if (!isLoggedIn) {
-    return <NotLoggedInMessage />
-  }
+  // if (!isLoggedIn) {
+  //   return <NotLoggedInMessage />
+  // }
 
   if (isDownloading) return <LoadingIndicator message="Downloading poster..." />
 
@@ -120,12 +120,12 @@ export default () => {
     : editableFields
 
   if (isLoadingClub) return <LoadingIndicator message="Loading club..." />
-  if (lastErrorCodeClub !== null)
-    return (
-      <ErrorMessage errorCode={lastErrorCodeClub}>
-        Failed to load club
-      </ErrorMessage>
-    )
+  // if (lastErrorCodeClub !== null)
+  //   return (
+  //     <ErrorMessage errorCode={lastErrorCodeClub}>
+  //       Failed to load club
+  //     </ErrorMessage>
+  //   )
 
   return (
     <>

@@ -39,6 +39,7 @@ export default <TRecord extends Record<string, any>>({
       ) : (
         <>
           <ImageUploader
+            name={editableField.name as string}
             onDone={(urls) => {
               // console.debug(`GenericEditor.ImageUploadInput urls`, { urls })
               onChange(urls[0])

@@ -9,9 +9,11 @@ const LazyDateTimePicker = React.lazy(() => import('./lazy'))
 const DateTimeInput = ({
   onChange,
   value,
+  name,
 }: {
   value: string | undefined
   onChange: (newDate: string) => void
+  name?: string
 }) => {
   const [isDateFormatUS] = useIsDateFormatUS()
   const onChangeRaw = (date: string) => {
@@ -24,6 +26,7 @@ const DateTimeInput = ({
       <DateFormatToggle />
       <br />
       <LazyDateTimePicker
+        name={name}
         value={moment(value)}
         onChange={(newVal) => onChangeRaw(newVal!.utc().toISOString())}
         format={`${isDateFormatUS ? 'MM/DD' : 'DD/MM'}/YYYY hh:mm A`}

@@ -6,17 +6,24 @@ import { TableCell } from '@/components/responsive-table'
 import { TableRow } from '@/components/responsive-table'
 
 import DateTimeInput from '@/components/datetime-input'
+import { EditableField } from '@/editable-fields'
 
 const DateInput = ({
+  editableField,
   value,
   onChange,
 }: {
+  editableField: EditableField<any>
   value: string
   onChange: (newValue: string) => void
 }) => {
   return (
     <div>
-      <DateTimeInput value={value} onChange={onChange} />{' '}
+      <DateTimeInput
+        name={editableField.name as string}
+        value={value}
+        onChange={onChange}
+      />{' '}
       {value && (
         <Table size="small">
           <TableBody>

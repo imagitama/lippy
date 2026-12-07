@@ -23,6 +23,7 @@ const CheckboxInput = ({
   isDisabled = false,
   fullWidth = false,
   onClick,
+  name,
 }: {
   onChange?: (
     newVal: boolean,
@@ -33,6 +34,7 @@ const CheckboxInput = ({
   isDisabled?: boolean
   fullWidth?: boolean
   onClick?: (e: React.MouseEvent<HTMLLabelElement, MouseEvent>) => void
+  name?: string
 }) => {
   const classes = useStyles()
   return (
@@ -41,6 +43,7 @@ const CheckboxInput = ({
       className={`${classes.root} ${fullWidth ? classes.fullWidth : ''}`}
       control={
         <Checkbox
+          name={name}
           onChange={onChange ? (e) => onChange(!value, e) : undefined}
           checked={value}
           disabled={isDisabled}

@@ -45,6 +45,7 @@ const Select = ({
   id,
   button,
   topMargin,
+  name,
   ...props
 }: SelectProps & {
   button?: React.ReactElement
@@ -70,6 +71,7 @@ const Select = ({
       )}
       <div className={classes.inputGroup}>
         <MaterialSelect
+          name={name}
           labelId={labelId}
           id={id}
           label={label}

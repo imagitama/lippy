@@ -14,9 +14,11 @@ import { Separator } from '../event-date-range'
 function DateTimeBoundaryInput({
   value,
   onChange,
+  name,
 }: {
   value: string
   onChange: (newVal: string) => void
+  name?: string
 }) {
   const nativeValue = new Date(value)
   const momentValue = moment(nativeValue)
@@ -48,7 +50,7 @@ function DateTimeBoundaryInput({
 
   return (
     <LocalizationProvider dateAdapter={AdapterMoment}>
-      <Box sx={{ display: 'flex', gap: 1 }}>
+      <Box sx={{ display: 'flex', gap: 1 }} id={name}>
         <DateCalendar
           value={momentValue}
           onChange={handleDateChange}
@@ -72,6 +74,7 @@ function DateTimeRangeInput({
   startsAtValue,
   endsAtValue,
   onChange,
+  name,
 }: {
   startsAtValue: string | undefined
   endsAtValue: string | undefined
@@ -79,11 +82,13 @@ function DateTimeRangeInput({
     newStartsAtVal: string | undefined,
     newEndsAtValue: string | undefined
   ) => void
+  name?: string
 }) {
   return (
     <Columns>
       <Column widthPerc={45}>
         <DateTimeBoundaryInput
+          name={name ? `${name}_start` : undefined}
           value={startsAtValue || new Date().toISOString()}
           onChange={(newVal) => {
             onChange(newVal, endsAtValue)
@@ -97,6 +102,7 @@ function DateTimeRangeInput({
       </Column>
       <Column widthPerc={45}>
         <DateTimeBoundaryInput
+          name={name ? `${name}_end` : undefined}
           value={endsAtValue || new Date().toISOString()}
           onChange={(newVal) => {
             onChange(startsAtValue, newVal)
