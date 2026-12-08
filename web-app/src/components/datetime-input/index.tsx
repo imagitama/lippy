@@ -28,7 +28,16 @@ const DateTimeInput = ({
       <LazyDateTimePicker
         name={name}
         value={moment(value)}
-        onChange={(newVal) => onChangeRaw(newVal!.utc().toISOString())}
+        onChange={(newVal) => {
+          console.debug(
+            'DateTimeInput onChange',
+            newVal?.format(),
+            newVal?.utc().toISOString()
+          )
+          if (newVal?.isValid()) {
+            onChangeRaw(newVal!.utc().toISOString())
+          }
+        }}
         format={`${isDateFormatUS ? 'MM/DD' : 'DD/MM'}/YYYY hh:mm A`}
       />
       <Button
