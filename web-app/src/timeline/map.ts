@@ -22,8 +22,8 @@ export type EventFieldsResult = Pick<
   performances: PerformanceFields[]
 }
 
-const toIso = (unixSeconds: number): string =>
-  new Date(unixSeconds * 1000).toISOString()
+const toIso = (unixSeconds: number): string | null =>
+  unixSeconds ? new Date(unixSeconds * 1000).toISOString() : null
 
 const getPerformerName = (
   performerId: number,

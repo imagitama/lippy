@@ -29,11 +29,11 @@ const DateTimeInput = ({
         name={name}
         value={moment(value)}
         onChange={(newVal) => {
-          console.debug(
-            'DateTimeInput onChange',
-            newVal?.format(),
-            newVal?.utc().toISOString()
-          )
+          // console.debug(
+          //   'DateTimeInput onChange',
+          //   newVal?.format(),
+          //   newVal?.utc().toISOString()
+          // )
           if (newVal?.isValid()) {
             onChangeRaw(newVal!.utc().toISOString())
           }
