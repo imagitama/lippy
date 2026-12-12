@@ -125,6 +125,15 @@ type Mapping = {
   }[keyof Event]
 }[keyof ExternalEvent]
 
+const getEndsAt = (
+  fieldVal: any,
+  fullData: ExternalData,
+  event: ExternalEvent
+): string | null => {
+  if (fieldVal) return fieldVal
+  return toIso(event.start + event.duration)
+}
+
 const mappings: Mapping[] = [
   { theirName: 'name', ourName: 'name', map: (v) => v },
   { theirName: 'description', ourName: 'description', map: (v) => v ?? '' },
@@ -134,7 +143,7 @@ const mappings: Mapping[] = [
     map: getCategoryForExternalCategory,
   },
   { theirName: 'start', ourName: 'startsat', map: toIso },
-  { theirName: 'end', ourName: 'endsat', map: toIso },
+  { theirName: 'end', ourName: 'endsat', map: getEndsAt },
   { theirName: 'tags', ourName: 'genres', map: getGenresFromExternalTags },
   { theirName: 'tags', ourName: 'tags', map: getTagsFromExternalTags },
   {
@@ -157,10 +166,9 @@ export const getEventFieldsFromExternalEvent = (
   const result: any = {}
 
   for (const { theirName, ourName, map } of mappings) {
-    result[ourName] = (map as (val: unknown, ev: unknown) => unknown)(
-      event[theirName],
-      fullData
-    )
+    result[ourName] = (
+      map as (val: unknown, fullData: unknown, ev: unknown) => unknown
+    )(event[theirName], fullData, event)
   }
 
   return result as EventFieldsResult
