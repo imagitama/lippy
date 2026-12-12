@@ -52,7 +52,7 @@ import { downloadExternalImageToUrl } from '@/hooks/useDownloadExternalImage'
 import ExternalEventOutput from '@/components/external-event-output'
 
 const getVrchatGroupId = (ev: ExternalEvent): string | null => {
-  if (!ev.urls.vrcGroup) return null
+  if (!ev?.urls?.vrcGroup) return null
   return getVrchatGroupIdFromUrl(ev.urls.vrcGroup)
 }
 
